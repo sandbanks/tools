@@ -34,3 +34,31 @@ jobs:
           # For Cloudflare Pages:
           command: pages deploy dist --project-name=devtools
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  notify:
+    name: Pushover Notification
+    needs: [deploy]
+    if: always() && !cancelled() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Pushover notification
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          REPO_NAME: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          if [ "$DEPLOY_RESULT" = "success" ]; then
+            msg="Deployed to Cloudflare ($short_sha)"
+          else
+            msg="Cloudflare deploy failed ($short_sha)"
+          fi
+          curl -fsS https://api.pushover.net/1/messages.json \
+            --form-string "token=$PUSHOVER_TOKEN" \
+            --form-string "user=$PUSHOVER_USER" \
+            --form-string "title=$REPO_NAME" \
+            --form-string "message=$msg" \
+            --form-string "url=$RUN_URL" \
+            --form-string "url_title=View GitHub Actions run"
