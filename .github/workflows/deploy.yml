@@ -6,7 +6,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
       deployments: write
@@ -39,7 +39,7 @@ jobs:
     name: Pushover Notification
     needs: [deploy]
     if: always() && !cancelled() && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Send Pushover notification
         env:
