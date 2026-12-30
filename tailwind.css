@@ -9,7 +9,39 @@
   --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Scrollbar customization - adapt dynamically to light/dark themes */
+/* Browser surfaces & scrollbars - adapt dynamically to light/dark themes */
+html {
+  color-scheme: light;
+  caret-color: var(--color-indigo-600);
+}
+
+:is(.dark) html {
+  color-scheme: dark;
+  caret-color: var(--color-indigo-400);
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-indigo-500) 24%, transparent);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-indigo-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 html,
 .custom-scrollbar {
   --scrollbar-thumb: #cbd5e1; /* slate-300 for light mode */
@@ -43,14 +75,14 @@ html,
 
 /* Navigation active states */
 .nav-link[aria-current="page"] {
-  background-color: var(--color-slate-100);
-  color: var(--color-indigo-600);
+  background-color: var(--color-indigo-50);
+  color: var(--color-indigo-700);
   font-weight: 600;
-  box-shadow: inset 2px 0 0 0 var(--color-indigo-600);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-indigo-600) 18%, transparent);
 }
 
 :is(.dark) .nav-link[aria-current="page"] {
-  background-color: var(--color-slate-800);
-  color: var(--color-indigo-400);
-  box-shadow: inset 2px 0 0 0 var(--color-indigo-500);
+  background-color: color-mix(in oklab, var(--color-indigo-500) 15%, transparent);
+  color: var(--color-indigo-300);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-indigo-400) 25%, transparent);
 }

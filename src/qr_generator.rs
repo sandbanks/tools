@@ -84,7 +84,7 @@ pub fn QrGenerator() -> impl IntoView {
     };
 
     view! {
-        <div class="space-y-6 animate-fade-in">
+        <div class="space-y-6">
             // Header
             <div>
                 <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">"QR Code Generator"</h1>
@@ -109,7 +109,7 @@ pub fn QrGenerator() -> impl IntoView {
 
                     // 2. Custom Shapes/Designs
                     <div class="border-t border-slate-100 dark:border-slate-800/60 pt-5 space-y-4">
-                        <h3 class="text-sm font-bold text-slate-850 dark:text-slate-200">"Design & Styles"</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200">"Design & Styles"</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             // Body shape
                             <div class="flex flex-col space-y-1.5">
@@ -157,7 +157,7 @@ pub fn QrGenerator() -> impl IntoView {
 
                     // 3. Color Customization
                     <div class="border-t border-slate-100 dark:border-slate-800/60 pt-5 space-y-4">
-                        <h3 class="text-sm font-bold text-slate-850 dark:text-slate-200">"Colors & Gradients"</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200">"Colors & Gradients"</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             // Left: Background & Solid/Gradient Choice
                             <div class="space-y-4">
@@ -222,7 +222,7 @@ pub fn QrGenerator() -> impl IntoView {
                             <div class="space-y-4 bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200/50 dark:border-slate-800/60">
                                 {move || if fg_type.get() == "solid" {
                                     view! {
-                                        <div class="flex flex-col space-y-1.5 animate-fade-in">
+                                        <div class="flex flex-col space-y-1.5">
                                             <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">"Foreground Color"</label>
                                             <div class="flex items-center space-x-2">
                                                 <input
@@ -242,7 +242,7 @@ pub fn QrGenerator() -> impl IntoView {
                                     }.into_any()
                                 } else {
                                     view! {
-                                        <div class="space-y-3 animate-fade-in">
+                                        <div class="space-y-3">
                                             // Gradient type
                                             <div class="flex items-center justify-between">
                                                 <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">"Gradient Mode"</label>
@@ -297,7 +297,7 @@ pub fn QrGenerator() -> impl IntoView {
                                             // Direction Angle slider (Only show for linear gradient)
                                             {move || if grad_type.get() == "linear" {
                                                 Some(view! {
-                                                    <div class="flex flex-col space-y-1 mt-1 animate-fade-in">
+                                                    <div class="flex flex-col space-y-1 mt-1">
                                                         <div class="flex items-center justify-between text-xs text-slate-500">
                                                             <span>"Angle"</span>
                                                             <span>{move || format!("{}°", grad_angle.get())}</span>
@@ -340,7 +340,7 @@ pub fn QrGenerator() -> impl IntoView {
 
                                 {move || if custom_eye_color.get() {
                                     Some(view! {
-                                        <div class="flex items-center space-x-2 animate-fade-in w-full md:w-auto">
+                                        <div class="flex items-center space-x-2 w-full md:w-auto">
                                             <input
                                                 type="color"
                                                 prop:value=eye_color
@@ -364,7 +364,7 @@ pub fn QrGenerator() -> impl IntoView {
 
                     // 4. Logo Customization
                     <div class="border-t border-slate-100 dark:border-slate-800/60 pt-5 space-y-4">
-                        <h3 class="text-sm font-bold text-slate-850 dark:text-slate-200">"Logo / Central Image"</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200">"Logo / Central Image"</h3>
                         <div class="flex flex-col space-y-3">
                             // Select Logo Type
                             <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg w-fit">
@@ -423,7 +423,7 @@ pub fn QrGenerator() -> impl IntoView {
                                 "preset" => {
                                     let presets = vec!["🦀", "🐹", "⚛️", "🚀", "💻", "🌐", "🔑", "📞", "✉️", "❤️", "⚡", "🔥"];
                                     Some(view! {
-                                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/50 dark:border-slate-800/60 space-y-2 animate-fade-in">
+                                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/50 dark:border-slate-800/60 space-y-2">
                                             <span class="text-xs font-semibold text-slate-500">"Select a preset emoji:"</span>
                                             <div class="flex flex-wrap gap-2 pt-1">
                                                 {presets.into_iter().map(|emoji| {
@@ -452,7 +452,7 @@ pub fn QrGenerator() -> impl IntoView {
                                 }
                                 "upload" => {
                                     Some(view! {
-                                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/50 dark:border-slate-800/60 space-y-3 animate-fade-in">
+                                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/50 dark:border-slate-800/60 space-y-3">
                                             <span class="text-xs font-semibold text-slate-500">"Upload custom logo image (rendered inside the QR center):"</span>
                                             <div class="flex items-center space-x-4">
                                                 <input
@@ -464,7 +464,7 @@ pub fn QrGenerator() -> impl IntoView {
                                             </div>
                                             {move || if !logo_upload.get().is_empty() {
                                                 Some(view! {
-                                                    <div class="flex items-center space-x-2 pt-1 animate-fade-in">
+                                                    <div class="flex items-center space-x-2 pt-1">
                                                         <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">"✓ Image loaded successfully"</span>
                                                         <button
                                                             on:click=move |_| set_logo_upload.set(String::new())

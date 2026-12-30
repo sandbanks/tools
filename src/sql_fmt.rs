@@ -71,7 +71,7 @@ pub fn SqlFormatter() -> impl IntoView {
     };
 
     view! {
-        <div class="space-y-6 animate-fade-in">
+        <div class="space-y-6">
             // Header
             <div>
                 <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">"SQL Formatter"</h1>
@@ -88,7 +88,7 @@ pub fn SqlFormatter() -> impl IntoView {
                         <select
                             on:change=move |ev| set_indent_style.set(event_target_value(&ev))
                             prop:value=indent_style
-                            class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none"
+                            class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
                         >
                             <option value="spaces">"Spaces"</option>
                             <option value="tabs">"Tabs"</option>
@@ -98,7 +98,7 @@ pub fn SqlFormatter() -> impl IntoView {
                     // Indent width
                     {move || if indent_style.get() == "spaces" {
                         Some(view! {
-                            <div class="flex flex-col space-y-1.5 animate-fade-in">
+                            <div class="flex flex-col space-y-1.5">
                                 <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">"Indent Size"</label>
                                 <select
                                     on:change=move |ev| {
@@ -107,7 +107,7 @@ pub fn SqlFormatter() -> impl IntoView {
                                         }
                                     }
                                     prop:value=move || indent_width.get().to_string()
-                                    class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none"
+                                    class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
                                 >
                                     <option value="2">"2 Spaces"</option>
                                     <option value="4">"4 Spaces"</option>
@@ -125,7 +125,7 @@ pub fn SqlFormatter() -> impl IntoView {
                         <select
                             on:change=move |ev| set_keyword_case.set(event_target_value(&ev))
                             prop:value=keyword_case
-                            class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none"
+                            class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
                         >
                             <option value="uppercase">"UPPERCASE"</option>
                             <option value="preserve">"Preserve Case"</option>

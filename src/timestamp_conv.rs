@@ -167,10 +167,10 @@ pub fn TimestampConv() -> impl IntoView {
             </div>
 
             // 1. Live Ticking Widget
-            <div class="bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-transparent dark:from-indigo-500/20 dark:to-transparent rounded-xl border border-indigo-500/20 dark:border-indigo-500/30 p-5 flex items-center justify-between">
+            <div class="bg-linear-to-r from-indigo-500/10 via-violet-500/10 to-transparent dark:from-indigo-500/20 dark:to-transparent rounded-xl border border-indigo-500/20 dark:border-indigo-500/30 p-5 flex items-center justify-between">
                 <div class="space-y-1">
                     <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">"Current Unix Epoch Time"</span>
-                    <div class="font-mono text-2xl md:text-3xl font-extrabold text-slate-950 dark:text-white tracking-wider">
+                    <div class="font-mono tabular-nums text-2xl md:text-3xl font-extrabold text-slate-950 dark:text-white tracking-wider">
                         {move || live_epoch.get()}
                     </div>
                 </div>

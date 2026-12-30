@@ -73,20 +73,29 @@ pub fn App() -> impl IntoView {
     view! {
         <Router>
             <div class="flex flex-col md:flex-row min-h-dvh bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
+                <a
+                    href="#main-content"
+                    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-md"
+                >
+                    "Skip to main content"
+                </a>
 
                 // Mobile Top Bar
                 <header class="md:hidden flex items-center justify-between px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 z-30">
                     <div class="flex items-center space-x-4">
                         <A href="" attr:class="flex items-center space-x-2.5 no-underline">
-                            <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">"DevTools"</span>
+                            <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white">"Sandbanks DevTools"</span>
                         </A>
 
                         <button
+                            type="button"
                             on:click=move |_| set_is_dark.update(|dark| *dark = !*dark)
-                            class="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                            aria-label=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
+                            title=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
+                            class="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                         >
                             {move || if is_dark.get() {
                                 view! {
@@ -105,8 +114,11 @@ pub fn App() -> impl IntoView {
                     </div>
 
                     <button
+                        type="button"
                         on:click=move |_| set_mobile_menu_open.update(|open| *open = !*open)
-                        class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+                        aria-expanded=move || mobile_menu_open.get().to_string()
+                        aria-controls="sidebar-nav"
+                        class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                     >
                         <span class="sr-only">"Toggle Menu"</span>
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -132,7 +144,7 @@ pub fn App() -> impl IntoView {
                 }}
 
                 // Navigation Sidebar (Desktop + Mobile overlay Drawer)
-                <aside class=move || {
+                <aside id="sidebar-nav" class=move || {
                     let base_classes = "fixed md:sticky top-0 left-0 h-dvh w-72 md:w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-40 flex flex-col justify-start py-6 px-4 transition-transform duration-300 md:translate-x-0";
                     if mobile_menu_open.get() {
                         format!("{} translate-x-0", base_classes)
@@ -141,17 +153,20 @@ pub fn App() -> impl IntoView {
                     }
                 }>
                     // Logo & Theme Toggle
-                    <div class="hidden md:flex items-center justify-between px-3 mb-8 flex-shrink-0 w-full">
-                        <A href="" attr:class="flex items-center space-x-2.5 no-underline">
-                            <svg class="w-7 h-7 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <div class="hidden md:flex items-center justify-between gap-2 px-2 mb-8 flex-shrink-0 w-full">
+                        <A href="" attr:class="flex items-center space-x-2 min-w-0 no-underline">
+                            <svg class="w-6 h-6 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">"DevTools"</span>
+                            <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white whitespace-nowrap">"Sandbanks DevTools"</span>
                         </A>
 
                         <button
+                            type="button"
                             on:click=move |_| set_is_dark.update(|dark| *dark = !*dark)
-                            class="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                            aria-label=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
+                            title=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
+                            class="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
                         >
                             {move || if is_dark.get() {
                                 view! {
@@ -171,7 +186,7 @@ pub fn App() -> impl IntoView {
 
                     // Navigation Scroll Container
                     <div class="flex-1 overflow-y-auto custom-scrollbar pr-1 -mr-2 my-2">
-                        <nav class="space-y-4">
+                        <nav aria-label="Tools navigation" class="space-y-4">
                             <div>
                                 <A
                                     href=""
@@ -187,7 +202,7 @@ pub fn App() -> impl IntoView {
 
                             // Category: Encoders & Decoders
                             <div class="space-y-1">
-                                <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                                <div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
                                     <span>"Encoders & Decoders"</span>
                                     <span class="w-1 h-1 rounded-full bg-indigo-500/60"></span>
                                 </div>
@@ -227,7 +242,7 @@ pub fn App() -> impl IntoView {
 
                             // Category: Formatters & Beautifiers
                             <div class="space-y-1">
-                                <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                                <div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
                                     <span>"Formatters & Beautifiers"</span>
                                     <span class="w-1 h-1 rounded-full bg-violet-500/60"></span>
                                 </div>
@@ -257,7 +272,7 @@ pub fn App() -> impl IntoView {
 
                             // Category: Converters
                             <div class="space-y-1">
-                                <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                                <div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
                                     <span>"Converters"</span>
                                     <span class="w-1 h-1 rounded-full bg-blue-500/60"></span>
                                 </div>
@@ -288,7 +303,7 @@ pub fn App() -> impl IntoView {
                                         attr:class="nav-link flex items-center space-x-3 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
                                     >
                                         <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
                                         </svg>
                                         <span class="font-medium text-xs">"YAML ↔ JSON"</span>
                                     </A>
@@ -317,7 +332,7 @@ pub fn App() -> impl IntoView {
 
                             // Category: Generators
                             <div class="space-y-1">
-                                <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                                <div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
                                     <span>"Generators"</span>
                                     <span class="w-1 h-1 rounded-full bg-emerald-500/60"></span>
                                 </div>
@@ -361,7 +376,7 @@ pub fn App() -> impl IntoView {
                 </aside>
 
                 // Main Content View Area
-                <main class="flex-1 overflow-y-auto custom-scrollbar min-h-[calc(100vh-4rem)] md:h-dvh p-6 lg:p-10">
+                <main id="main-content" tabindex="-1" class="flex-1 overflow-y-auto custom-scrollbar min-h-[calc(100vh-4rem)] md:h-dvh p-6 lg:p-10">
                     <div class="max-w-6xl mx-auto h-full flex flex-col">
                         <Routes fallback=|| view! {
                             <div class="flex flex-col items-center justify-center h-96 space-y-4">

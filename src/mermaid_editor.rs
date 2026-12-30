@@ -229,8 +229,9 @@ pub fn MermaidEditor() -> impl IntoView {
 
                         // Select Template dropdown
                         <select
+                            aria-label="Diagram preset"
                             on:change=handle_template_change
-                            class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-2.5 py-1 text-xs outline-none"
+                            class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-2.5 py-1 text-xs outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
                         >
                             <option value="Flowchart">"Preset: Flowchart"</option>
                             <option value="Sequence">"Preset: Sequence Diagram"</option>
@@ -324,7 +325,7 @@ pub fn MermaidEditor() -> impl IntoView {
                         {move || {
                             if let Some(err) = error_msg.get() {
                                 view! {
-                                    <div class="max-w-md w-full flex items-start space-x-3 p-4 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 rounded-lg text-rose-800 dark:text-rose-400">
+                                    <div role="alert" class="max-w-md w-full flex items-start space-x-3 p-4 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 rounded-lg text-rose-800 dark:text-rose-400">
                                         <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                         </svg>
